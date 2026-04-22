@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tesla Sovereign Wealth | Executive Portal</title>
+    <style>
+        :root {
+            --tesla-gold: #fbbf24;
+            --deep-obsidian: #020617;
+            --slate-800: #1e293b;
+            --electric-blue: #38bdf8;
+            --success-green: #10b981;
+            --platinum-gradient: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--deep-obsidian);
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* --- STAGE 1: SYSTEM LOADER --- */
+        #system-loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--deep-obsidian);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10000; transition: opacity 0.8s ease;
+        }
+        .loader-wrap { text-align: center; }
+        .tesla-brand { font-size: 3.5rem; font-weight: 900; letter-spacing: -3px; animation: pulse 2s infinite ease-in-out; }
+        .status-text { font-size: 10px; text-transform: uppercase; letter-spacing: 4px; color: var(--electric-blue); margin-top: 10px; }
+        .load-bar { width: 180px; height: 1px; background: #1e293b; margin: 25px auto; position: relative; overflow: hidden; }
+        .load-fill { width: 100%; height: 100%; background: var(--tesla-gold); animation: slide 2.5s infinite; }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.98); } }
+        @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        /* --- STAGE 2: BIOMETRIC SCANNER --- */
+        #faceid-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 6, 23, 0.98);
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+        .scanner-ring {
+            width: 120px; height: 120px; border: 2px solid var(--electric-blue);
+            border-radius: 35px; position: relative; animation: scan-glow 2s infinite;
+            display: flex; justify-content: center; align-items: center; font-size: 40px;
+        }
+        @keyframes scan-glow { 0%, 100% { box-shadow: 0 0 0px var(--electric-blue); } 50% { box-shadow: 0 0 30px var(--electric-blue); border-color: #fff; } }
+
+        /* --- STAGE 3: MAIN INTERFACE --- */
+        .app-shell { max-width: 480px; margin: 0 auto; padding: 20px; min-height: 100vh; display: none; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #1e293b; margin-bottom: 30px; }
+        .logo-small { font-weight: 900; letter-spacing: -1px; }
+        .tier-badge { font-size: 9px; background: var(--electric-blue); color: var(--deep-obsidian); padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+
+        .balance-card {
+            background: var(--platinum-gradient); color: var(--deep-obsidian);
+            padding: 35px 25px; border-radius: 28px; position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .balance-card h1 { font-size: 2.8rem; margin: 8px 0; font-weight: 900; letter-spacing: -1px; }
+        .card-label { font-size: 11px; font-weight: 800; text-transform: uppercase; opacity: 0.7; }
+        .corridor-tag { background: var(--deep-obsidian); color: white; padding: 5px 12px; border-radius: 50px; font-size: 10px; display: inline-block; margin-top: 10px; }
+
+        .legal-notice {
+            margin-top: 35px; background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 20px; padding: 25px; text-align: center;
+        }
+        .legal-notice h2 { color: var(--tesla-gold); font-size: 18px; margin-bottom: 10px; text-transform: uppercase; }
+        .notice-body { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+
+        .fee-breakdown {
+            text-align: left; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px;
+            font-size: 12px; border: 1px solid #1e293b; margin-bottom: 25px;
+        }
+        .fee-item { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .fee-total { border-top: 1px solid #334155; padding-top: 8px; font-weight: bold; color: var(--tesla-gold); font-size: 14px; }
+
+        .btn-prime {
+            width: 100%; background: var(--tesla-gold); color: var(--deep-obsidian);
+            border: none; padding: 18px; border-radius: 14px; font-weight: 900;
+            text-transform: uppercase; font-size: 14px; cursor: pointer; transition: transform 0.2s;
+        }
+        .btn-prime:active { transform: scale(0.97); }
+
+        /* --- STAGE 4: THE CERTIFIED CHEQUE --- */
+        #cheque-display {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--deep-obsidian); z-index: 10001;
+            display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+        }
+        .cheque-container {
+            background: #ffffff; color: #1a1a1a; width: 100%; max-width: 440px;
+            aspect-ratio: 2.2 / 1; border-radius: 4px; padding: 20px; position: relative;
+            border: 1px solid #ccc; box-shadow: 0 0 60px rgba(255,255,255,0.05);
+            background-image: repeating-linear-gradient(white 0px, white 24px, #f1f5f9 25px);
+        }
+        .ch-top { display: flex; justify-content: space-between; font-size: 9px; font-weight: bold; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        .ch-mid { margin-top: 20px; position: relative; }
+        .pay-line { font-family: 'Courier New', Courier, monospace; font-size: 18px; font-weight: bold; border-bottom: 1px dotted #000; margin-top: 10px; display: block; overflow: hidden; white-space: nowrap; }
+        .amount-cap { position: absolute; right: 0; top: 0; border: 2px solid #000; padding: 4px 12px; font-size: 18px; font-weight: 900; }
+        
+        .memo-line { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; }
+        
+        .sig-area { text-align: center; border-top: 1px solid #000; min-width: 140px; font-size: 8px; position: relative; padding-top: 5px; }
+        
+        /* SHIFTED SIGNATURE TO THE MIDDLE */
+        .ink-signature {
+            font-family: 'Brush Script MT', cursive; font-size: 26px; color: #063970;
+            position: absolute; 
+            top: -30px; /* Positioned above the line */
+            left: 50%; /* Start at horizontal midpoint of container */
+            transform: translateX(-50%); /* Shift left by half its width to perfectly center */
+            white-space: nowrap; opacity: 0; transition: opacity 2s ease-in-out;
+        }
+        
+        .micr-line { font-family: monospace; font-size: 14px; margin-top: 25px; letter-spacing: 3px; font-weight: bold; }
+
+        .hidden { display: none; }
+        .show-sig { opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+    <div id="system-loader">
+        <div class="loader-wrap">
+            <div class="tesla-brand">TESLA</div>
+            <p class="status-text">Bypassing Federal Latency...</p>
+            <div class="load-bar"><div class="load-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="faceid-overlay">
+        <div class="scanner-ring">👤</div>
+        <p style="margin-top:20px; font-size:12px; letter-spacing:2px; color:var(--electric-blue);">AUTHENTICATING MARIA VELEZ WAMPL...</p>
+    </div>
+
+    <div class="app-shell" id="main-app">
+        <header>
+            <div class="logo-small">TESLA PRIVATE WEALTH</div>
+            <div class="tier-badge">PLATINUM CLIENT</div>
+        </header>
+
+        <section class="balance-card">
+            <span class="card-label">Verified Liquidity</span>
+            <h1 id="total-val">$700,000.00</h1>
+            <div class="corridor-tag">OFFSHORE SETTLEMENT: PUERTO RICO</div>
+        </section>
+
+        <section class="legal-notice">
+            <span style="font-size:32px;">⚖️</span>
+            <h2>Sovereign Legal Hold</h2>
+            <p class="notice-body">
+                The Office of the CEO has assigned Attorney Alejandro Santos to certify this transaction. To unlock the Treasury Cheque and authorize high-speed delivery, the following settlement fees must be fulfilled.
+            </p>
+
+            <div class="fee-breakdown">
+                <div class="fee-item"><span>PR Counsel Fee (Santos, Esq)</span> <span>$5,500.00</span></div>
+                <div class="fee-item"><span>Global Secure Logistics</span> <span>$2,500.00</span></div>
+                <div class="fee-total"><span>Total Settlement Fee</span> <span>$8,000.00</span></div>
+            </div>
+
+            <button class="btn-prime" onclick="initiateRelease()">Authorize Final Release</button>
+        </section>
+
+        <p style="text-align:center; font-size:10px; color:#475569; margin-top:40px;">
+            SECURE SESSION ID: TSLA-8821-PR-RELEASE
+        </p>
+    </div>
+
+    <div id="cheque-display">
+        <h2 style="color:var(--tesla-gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:40px;">Certified Digital Receipt</h2>
+        
+        <div class="cheque-container">
+            <div class="ch-top">
+                <div>TESLA TREASURY | SAN JUAN BRANCH</div>
+                <div>NO. 8821-CORRIDOR</div>
+            </div>
+            
+            <div class="ch-mid">
+                <span style="font-size: 8px;">PAY TO THE ORDER OF:</span>
+                <span class="pay-line">MARIA VELEZ WAMPL</span>
+                <div class="amount-box">$700,000.00</div>
+                <p style="font-size:8px; margin-top:10px;">SEVEN HUNDRED THOUSAND AND 00/100 ------------------- DOLLARS</p>
+            </div>
+
+            <div class="memo-line">
+                <div style="font-size:7px; font-weight:bold;">MEMO: USA-PR SETTLEMENT / ACT 60 COMPLIANT</div>
+                <div class="sig-area">
+                    <div id="ink-sig" class="ink-signature">Alejandro Santos, Esq.</div>
+                    AUTHORIZED LEGAL COUNSEL
+                </div>
+            </div>
+
+            <div class="micr-line">⑆008821⑈ ⑆009200456⑈ 12345678⑈</div>
+        </div>
+
+        <p style="text-align:center; font-size:12px; color:#94a3b8; margin-top:40px; max-width:300px;">
+            The physical copy is currently being bonded. Attorney Santos will oversee the courier transit for Maria Velez Wampl.
+        </p>
+        <button class="btn-prime" style="width:auto; background:#1e293b; color:white; margin-top:20px;" onclick="location.reload()">Exit Secure Portal</button>
+    </div>
+
+    <script>
+        // Start System
+        window.onload = () => {
+            setTimeout(() => {
+                const loader = document.getElementById('system-loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.getElementById('main-app').style.display = 'block';
+                }, 800);
+            }, 3000);
+        };
+
+        function initiateRelease() {
+            const ceo_auth = confirm("EXECUTIVE COMMAND: You are about to authorize the $8,000.00 release fee for Maria Velez Wampl. This action is logged by the CEO's office. Continue?");
+            
+            if (ceo_auth) {
+                // Show Biometric Overlay
+                const scanner = document.getElementById('faceid-overlay');
+                scanner.style.display = 'flex';
+
+                setTimeout(() => {
+                    scanner.style.opacity = '0';
+                    setTimeout(() => {
+                        scanner.style.display = 'none';
+                        renderFinalCheque();
+                    }, 500);
+                }, 2500);
+            }
+        }
+
+        function renderFinalCheque() {
+            // Show the Cheque
+            const ch = document.getElementById('cheque-display');
+            ch.style.display = 'flex';
+
+            // Delay the signature "ink" for realism
+            setTimeout(() => {
+                document.getElementById('ink-sig').classList.add('show-sig');
+                console.log("LEGAL CERTIFICATION: Alejandro Santos has signed the instrument for Maria Velez Wampl.");
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
