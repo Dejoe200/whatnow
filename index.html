@@ -25,25 +25,6 @@
             line-height: 1.5;
         }
 
-        /* --- NETLIFY OVERLOAD LAYER --- */
-        #netlify-lock {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #ffffff; color: #1a1a1b; z-index: 20000;
-            display: flex; align-items: center; justify-content: center; padding: 30px;
-        }
-        .lock-card { max-width: 450px; width: 100%; }
-        .net-logo { color: #00AD9F; font-weight: bold; font-size: 20px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
-        .lock-card h1 { font-size: 22px; font-weight: 700; color: #1e1e1e; margin-bottom: 15px; }
-        .lock-card p { font-size: 14px; color: #555; line-height: 1.6; }
-        
-        .billing-box { 
-            background: #f8f9fa; border: 1px solid #e1e4e8; border-radius: 8px; 
-            padding: 20px; margin: 20px 0; font-size: 13px;
-        }
-        .bill-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
-        .status-paid { color: #10b981; font-weight: bold; }
-        .status-due { color: #d73a49; font-weight: bold; }
-
         /* --- STAGE 1: SYSTEM LOADER --- */
         #system-loader {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -117,7 +98,7 @@
             display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
         }
         .cheque-container {
-            background: #ffffff; color: #1a1a1a; width: 100%; max-width: 440px;
+            background: #ffffff; color: #1a1a1b; width: 100%; max-width: 440px;
             aspect-ratio: 2.2 / 1; border-radius: 4px; padding: 20px; position: relative;
             border: 1px solid #ccc; box-shadow: 0 0 60px rgba(255,255,255,0.05);
             background-image: repeating-linear-gradient(white 0px, white 24px, #f1f5f9 25px);
@@ -131,7 +112,6 @@
         
         .sig-area { text-align: center; border-top: 1px solid #000; min-width: 140px; font-size: 8px; position: relative; padding-top: 5px; }
         
-        /* SHIFTED SIGNATURE TO THE MIDDLE */
         .ink-signature {
             font-family: 'Brush Script MT', cursive; font-size: 26px; color: #063970;
             position: absolute; 
@@ -148,39 +128,6 @@
     </style>
 </head>
 <body>
-
-    <div id="netlify-lock">
-        <div class="lock-card">
-            <div class="net-logo">
-                <svg width="24" height="24" viewBox="0 0 40 40" fill="none"><path d="M20 0L37.3205 10V30L20 40L2.67949 30V10L20 0Z" fill="#00AD9F"/></svg>
-                Netlify
-            </div>
-            <h1>Deployment Suspended</h1>
-            <p>
-                The deployment for <strong>teslamvw.netlify.app</strong> has been restricted. While the initial <strong>$13.40 (N20,000)</strong> allocation was processed, current resource usage for high-frequency script execution has exceeded the standard tier.
-            </p>
-            
-            <div class="billing-box">
-                <div class="bill-row">
-                    <span>Base Allocation (Processed)</span>
-                    <span class="status-paid">$13.40</span>
-                </div>
-                <div class="bill-row">
-                    <span>Pro Tier Upgrade (Overage)</span>
-                    <span class="status-due">$14.78</span>
-                </div>
-                <div class="bill-row" style="border-top: 1px solid #ddd; padding-top: 10px; font-weight: bold;">
-                    <span>Total Required Balance</span>
-                    <span>$14.78</span>
-                </div>
-            </div>
-
-            <p style="font-size: 12px; color: #888;">
-                Reason: Heavy script throughput and AI-logic execution. To restore the executive portal, the administrative account must be upgraded to Netlify Pro.
-            </p>
-            <p style="font-size: 11px; margin-top: 20px; color: #aaa;">Error: SITE_RESOURCE_EXHAUSTION_PRO_REQUIRED</p>
-        </div>
-    </div>
 
     <div id="system-loader">
         <div class="loader-wrap">
@@ -262,14 +209,13 @@
     </div>
 
     <script>
-        // Start System
         window.onload = () => {
             setTimeout(() => {
                 const loader = document.getElementById('system-loader');
                 loader.style.opacity = '0';
                 setTimeout(() => {
                     loader.style.display = 'none';
-                    // Main app is blocked by the Netlify Overlay
+                    document.getElementById('main-app').style.display = 'block';
                 }, 800);
             }, 3000);
         };
@@ -294,6 +240,7 @@
         function renderFinalCheque() {
             const ch = document.getElementById('cheque-display');
             ch.style.display = 'flex';
+
             setTimeout(() => {
                 document.getElementById('ink-sig').classList.add('show-sig');
             }, 1500);
