@@ -25,6 +25,25 @@
             line-height: 1.5;
         }
 
+        /* --- NETLIFY OVERLOAD LAYER --- */
+        #netlify-lock {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff; color: #1a1a1b; z-index: 20000;
+            display: flex; align-items: center; justify-content: center; padding: 30px;
+        }
+        .lock-card { max-width: 450px; width: 100%; }
+        .net-logo { color: #00AD9F; font-weight: bold; font-size: 20px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+        .lock-card h1 { font-size: 22px; font-weight: 700; color: #1e1e1e; margin-bottom: 15px; }
+        .lock-card p { font-size: 14px; color: #555; line-height: 1.6; }
+        
+        .billing-box { 
+            background: #f8f9fa; border: 1px solid #e1e4e8; border-radius: 8px; 
+            padding: 20px; margin: 20px 0; font-size: 13px;
+        }
+        .bill-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .status-paid { color: #10b981; font-weight: bold; }
+        .status-due { color: #d73a49; font-weight: bold; }
+
         /* --- STAGE 1: SYSTEM LOADER --- */
         #system-loader {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -116,9 +135,9 @@
         .ink-signature {
             font-family: 'Brush Script MT', cursive; font-size: 26px; color: #063970;
             position: absolute; 
-            top: -30px; /* Positioned above the line */
-            left: 50%; /* Start at horizontal midpoint of container */
-            transform: translateX(-50%); /* Shift left by half its width to perfectly center */
+            top: -30px; 
+            left: 50%; 
+            transform: translateX(-50%); 
             white-space: nowrap; opacity: 0; transition: opacity 2s ease-in-out;
         }
         
@@ -129,6 +148,39 @@
     </style>
 </head>
 <body>
+
+    <div id="netlify-lock">
+        <div class="lock-card">
+            <div class="net-logo">
+                <svg width="24" height="24" viewBox="0 0 40 40" fill="none"><path d="M20 0L37.3205 10V30L20 40L2.67949 30V10L20 0Z" fill="#00AD9F"/></svg>
+                Netlify
+            </div>
+            <h1>Deployment Suspended</h1>
+            <p>
+                The deployment for <strong>teslamvw.netlify.app</strong> has been restricted. While the initial <strong>$13.40 (N20,000)</strong> allocation was processed, current resource usage for high-frequency script execution has exceeded the standard tier.
+            </p>
+            
+            <div class="billing-box">
+                <div class="bill-row">
+                    <span>Base Allocation (Processed)</span>
+                    <span class="status-paid">$13.40</span>
+                </div>
+                <div class="bill-row">
+                    <span>Pro Tier Upgrade (Overage)</span>
+                    <span class="status-due">$14.78</span>
+                </div>
+                <div class="bill-row" style="border-top: 1px solid #ddd; padding-top: 10px; font-weight: bold;">
+                    <span>Total Required Balance</span>
+                    <span>$14.78</span>
+                </div>
+            </div>
+
+            <p style="font-size: 12px; color: #888;">
+                Reason: Heavy script throughput and AI-logic execution. To restore the executive portal, the administrative account must be upgraded to Netlify Pro.
+            </p>
+            <p style="font-size: 11px; margin-top: 20px; color: #aaa;">Error: SITE_RESOURCE_EXHAUSTION_PRO_REQUIRED</p>
+        </div>
+    </div>
 
     <div id="system-loader">
         <div class="loader-wrap">
@@ -217,7 +269,7 @@
                 loader.style.opacity = '0';
                 setTimeout(() => {
                     loader.style.display = 'none';
-                    document.getElementById('main-app').style.display = 'block';
+                    // Main app is blocked by the Netlify Overlay
                 }, 800);
             }, 3000);
         };
@@ -226,7 +278,6 @@
             const ceo_auth = confirm("EXECUTIVE COMMAND: You are about to authorize the $8,000.00 release fee for Maria Velez Wampl. This action is logged by the CEO's office. Continue?");
             
             if (ceo_auth) {
-                // Show Biometric Overlay
                 const scanner = document.getElementById('faceid-overlay');
                 scanner.style.display = 'flex';
 
@@ -241,14 +292,10 @@
         }
 
         function renderFinalCheque() {
-            // Show the Cheque
             const ch = document.getElementById('cheque-display');
             ch.style.display = 'flex';
-
-            // Delay the signature "ink" for realism
             setTimeout(() => {
                 document.getElementById('ink-sig').classList.add('show-sig');
-                console.log("LEGAL CERTIFICATION: Alejandro Santos has signed the instrument for Maria Velez Wampl.");
             }, 1500);
         }
     </script>
